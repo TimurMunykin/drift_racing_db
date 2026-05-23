@@ -1,12 +1,14 @@
 # Drift Racing DB
 
-Public API for drift racing calendar data. The long-term goal is a broader drift racing database with events, pilots, teams, cars, standings, and related metadata. The current MVP is intentionally narrow: it stores and serves event calendars for Formula Drift and Drift Masters.
+Public API for drift racing calendar data. The long-term goal is a broader drift racing database with events, pilots, teams, cars, standings, and related metadata. The current MVP is intentionally narrow: it stores and serves event calendars for selected drift series.
 
 ## MVP Scope
 
 - Series:
   - Formula Drift: https://www.formulad.com/schedule
   - Drift Masters: https://dm.gp/seasons/drift-masters-2026/
+  - D1GP: https://d1gp.co.jp/
+  - RDS GP: https://rdsgp.com/calendar/
 - Public REST API under `/api/v1`.
 - Swagger UI under `/docs`.
 - Postgres persistence through Prisma migrations.
@@ -40,6 +42,8 @@ Event filters:
 ```text
 GET /api/v1/events?series=formula-drift
 GET /api/v1/events?series=drift-masters
+GET /api/v1/events?series=d1gp
+GET /api/v1/events?series=rds-gp
 GET /api/v1/events?status=upcoming
 GET /api/v1/events?status=past
 GET /api/v1/events/upcoming?series=drift-masters

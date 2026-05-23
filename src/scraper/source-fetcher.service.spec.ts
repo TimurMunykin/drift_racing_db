@@ -21,6 +21,18 @@ describe('SourceFetcherService', () => {
     '__fixtures__',
     'drift-masters-rounds.json',
   );
+  const d1gpFixturePath = join(
+    __dirname,
+    'parsers',
+    '__fixtures__',
+    'd1gp-schedule.html',
+  );
+  const rdsGpFixturePath = join(
+    __dirname,
+    'parsers',
+    '__fixtures__',
+    'rds-gp-calendar.html',
+  );
   const formulaHtml = readFileSync(formulaFixturePath, 'utf8');
   const driftMastersSeasonHtml = readFileSync(
     driftMastersSeasonFixturePath,
@@ -29,6 +41,8 @@ describe('SourceFetcherService', () => {
   const driftMastersRoundsJson = JSON.parse(
     readFileSync(driftMastersRoundsFixturePath, 'utf8'),
   ) as unknown;
+  const d1gpHtml = readFileSync(d1gpFixturePath, 'utf8');
+  const rdsGpHtml = readFileSync(rdsGpFixturePath, 'utf8');
   const originalFetch = globalThis.fetch;
 
   let fetchMock: jest.MockedFunction<typeof fetch>;
@@ -85,6 +99,38 @@ describe('SourceFetcherService', () => {
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
       'https://dm.gp/umbraco/delivery/api/v2/content?fetch=descendants:de78e5bb-ebc3-4d79-abdf-fdcf4fd99c26&filter=contentType:roundPage&sort=roundNumber:asc',
+      expect.any(Object),
+    );
+  });
+
+  it('fetches D1GP events from the data source URL', async () => {
+    fetchMock.mockResolvedValueOnce(textResponse(d1gpHtml));
+
+    await expect(
+      service.fetchEvents({
+        seriesSlug: 'd1gp',
+        sourceUrl: 'https://calendar.example/d1gp',
+      }),
+    ).resolves.toHaveLength(5);
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://calendar.example/d1gp',
+      expect.any(Object),
+    );
+  });
+
+  it('fetches RDS GP events from the data source URL', async () => {
+    fetchMock.mockResolvedValueOnce(textResponse(rdsGpHtml));
+
+    await expect(
+      service.fetchEvents({
+        seriesSlug: 'rds-gp',
+        sourceUrl: 'https://calendar.example/rds-gp',
+      }),
+    ).resolves.toHaveLength(3);
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://calendar.example/rds-gp',
       expect.any(Object),
     );
   });

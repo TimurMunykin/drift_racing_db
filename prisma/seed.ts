@@ -13,6 +13,16 @@ const seriesSeeds = [
     name: 'Drift Masters',
     sourceUrl: 'https://dm.gp/seasons/drift-masters-2026/',
   },
+  {
+    slug: 'd1gp',
+    name: 'D1GP',
+    sourceUrl: 'https://d1gp.co.jp/',
+  },
+  {
+    slug: 'rds-gp',
+    name: 'RDS GP',
+    sourceUrl: 'https://rdsgp.com/calendar/',
+  },
 ];
 
 async function main(): Promise<void> {

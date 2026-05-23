@@ -4,7 +4,9 @@ import {
   extractDriftMastersSeasonId,
   parseDriftMastersRounds,
 } from './parsers/drift-masters.parser';
+import { parseD1GpSchedule } from './parsers/d1gp.parser';
 import { parseFormulaDriftSchedule } from './parsers/formula-drift.parser';
+import { parseRdsGpCalendar } from './parsers/rds-gp.parser';
 import { SourceEvent } from './source-event';
 
 const USER_AGENT = 'drift-racing-db/0.1 (+public-api)';
@@ -12,6 +14,8 @@ const REQUEST_TIMEOUT_MS = 15_000;
 const FORMULA_DRIFT_SCHEDULE_URL = 'https://www.formulad.com/schedule';
 const DRIFT_MASTERS_SEASON_URL =
   'https://dm.gp/seasons/drift-masters-2026/';
+const D1GP_SCHEDULE_URL = 'https://d1gp.co.jp/';
+const RDS_GP_CALENDAR_URL = 'https://rdsgp.com/calendar/';
 
 export interface SourceFetchRequest {
   seriesSlug: string;
@@ -36,6 +40,14 @@ export class SourceFetcherService {
       return this.fetchDriftMastersEvents(source.sourceUrl);
     }
 
+    if (isD1GpSource(source)) {
+      return this.fetchD1GpEvents(source.sourceUrl);
+    }
+
+    if (isRdsGpSource(source)) {
+      return this.fetchRdsGpEvents(source.sourceUrl);
+    }
+
     throw new SourceFetchError(
       `Unsupported data source: ${source.seriesSlug} ${source.sourceUrl}`,
     );
@@ -54,6 +66,18 @@ export class SourceFetcherService {
     const json = await this.fetchJson(roundsUrl);
 
     return parseDriftMastersRounds(json);
+  }
+
+  private async fetchD1GpEvents(sourceUrl: string): Promise<SourceEvent[]> {
+    const html = await this.fetchText(sourceUrl);
+
+    return parseD1GpSchedule(html);
+  }
+
+  private async fetchRdsGpEvents(sourceUrl: string): Promise<SourceEvent[]> {
+    const html = await this.fetchText(sourceUrl);
+
+    return parseRdsGpCalendar(html);
   }
 
   private async fetchText(url: string): Promise<string> {
@@ -119,6 +143,21 @@ function isDriftMastersSource(source: SourceFetchRequest): boolean {
     source.seriesSlug === 'drift-masters' ||
     normalizeSourceUrl(source.sourceUrl) ===
       normalizeSourceUrl(DRIFT_MASTERS_SEASON_URL)
+  );
+}
+
+function isD1GpSource(source: SourceFetchRequest): boolean {
+  return (
+    source.seriesSlug === 'd1gp' ||
+    normalizeSourceUrl(source.sourceUrl) === normalizeSourceUrl(D1GP_SCHEDULE_URL)
+  );
+}
+
+function isRdsGpSource(source: SourceFetchRequest): boolean {
+  return (
+    source.seriesSlug === 'rds-gp' ||
+    normalizeSourceUrl(source.sourceUrl) ===
+      normalizeSourceUrl(RDS_GP_CALENDAR_URL)
   );
 }
 

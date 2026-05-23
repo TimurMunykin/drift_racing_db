@@ -44,6 +44,31 @@ describe('AppController (e2e)', () => {
       sourceUrl: 'https://dm.gp/calendar',
       isActive: true,
     },
+    {
+      id: 'event-3',
+      seriesSlug: 'd1gp',
+      seriesName: 'D1GP',
+      title: 'D1GP RD.3&4 Tsukuba',
+      startsAt: '2026-06-27',
+      endsAt: '2026-06-28',
+      country: 'Japan',
+      city: 'Shimotsuma',
+      sourceUrl: 'https://d1gp.co.jp/category/gp/2026-d1gp/gp26-0304/',
+      isActive: true,
+    },
+    {
+      id: 'event-4',
+      seriesSlug: 'rds-gp',
+      seriesName: 'RDS GP',
+      title: 'RDS GP Stage 3: Nizhny Novgorod Ring',
+      startsAt: '2026-06-13',
+      endsAt: '2026-06-14',
+      country: 'Russia',
+      city: 'Nizhny Novgorod',
+      sourceUrl:
+        'https://rdsgp.com/calendar/#3-2026-06-13-nizhny-novgorod-ring',
+      isActive: true,
+    },
   ];
 
   beforeEach(async () => {
@@ -85,6 +110,16 @@ describe('AppController (e2e)', () => {
             name: 'Drift Masters',
             sourceUrl: 'https://dm.gp/calendar',
           },
+          {
+            slug: 'd1gp',
+            name: 'D1GP',
+            sourceUrl: 'https://d1gp.co.jp/',
+          },
+          {
+            slug: 'rds-gp',
+            name: 'RDS GP',
+            sourceUrl: 'https://rdsgp.com/calendar/',
+          },
         ]),
       })
       .overrideProvider(DataSourcesService)
@@ -93,6 +128,15 @@ describe('AppController (e2e)', () => {
           {
             seriesSlug: 'formula-drift',
             sourceUrl: 'https://www.formulad.com/schedule',
+            status: 'healthy',
+            lastSuccessfulSyncAt: new Date('2026-05-23T10:00:00.000Z'),
+            lastAttemptAt: new Date('2026-05-23T10:00:00.000Z'),
+            lastError: null,
+            staleAfterHours: 48,
+          },
+          {
+            seriesSlug: 'd1gp',
+            sourceUrl: 'https://d1gp.co.jp/',
             status: 'healthy',
             lastSuccessfulSyncAt: new Date('2026-05-23T10:00:00.000Z'),
             lastAttemptAt: new Date('2026-05-23T10:00:00.000Z'),
@@ -140,6 +184,16 @@ describe('AppController (e2e)', () => {
           name: 'Drift Masters',
           sourceUrl: 'https://dm.gp/calendar',
         },
+        {
+          slug: 'd1gp',
+          name: 'D1GP',
+          sourceUrl: 'https://d1gp.co.jp/',
+        },
+        {
+          slug: 'rds-gp',
+          name: 'RDS GP',
+          sourceUrl: 'https://rdsgp.com/calendar/',
+        },
       ]);
   });
 
@@ -153,6 +207,15 @@ describe('AppController (e2e)', () => {
         {
           seriesSlug: 'formula-drift',
           sourceUrl: 'https://www.formulad.com/schedule',
+          status: 'healthy',
+          lastSuccessfulSyncAt: '2026-05-23T10:00:00.000Z',
+          lastAttemptAt: '2026-05-23T10:00:00.000Z',
+          lastError: null,
+          staleAfterHours: 48,
+        },
+        {
+          seriesSlug: 'd1gp',
+          sourceUrl: 'https://d1gp.co.jp/',
           status: 'healthy',
           lastSuccessfulSyncAt: '2026-05-23T10:00:00.000Z',
           lastAttemptAt: '2026-05-23T10:00:00.000Z',
@@ -188,6 +251,31 @@ describe('AppController (e2e)', () => {
         country: 'Ireland',
         city: 'Kildare',
         sourceUrl: 'https://dm.gp/calendar',
+        isActive: true,
+      },
+      {
+        id: 'event-3',
+        seriesSlug: 'd1gp',
+        seriesName: 'D1GP',
+        title: 'D1GP RD.3&4 Tsukuba',
+        startsAt: '2026-06-27',
+        endsAt: '2026-06-28',
+        country: 'Japan',
+        city: 'Shimotsuma',
+        sourceUrl: 'https://d1gp.co.jp/category/gp/2026-d1gp/gp26-0304/',
+        isActive: true,
+      },
+      {
+        id: 'event-4',
+        seriesSlug: 'rds-gp',
+        seriesName: 'RDS GP',
+        title: 'RDS GP Stage 3: Nizhny Novgorod Ring',
+        startsAt: '2026-06-13',
+        endsAt: '2026-06-14',
+        country: 'Russia',
+        city: 'Nizhny Novgorod',
+        sourceUrl:
+          'https://rdsgp.com/calendar/#3-2026-06-13-nizhny-novgorod-ring',
         isActive: true,
       },
     ]);
@@ -238,6 +326,31 @@ describe('AppController (e2e)', () => {
           country: 'Ireland',
           city: 'Kildare',
           sourceUrl: 'https://dm.gp/calendar',
+          isActive: true,
+        },
+        {
+          id: 'event-3',
+          seriesSlug: 'd1gp',
+          seriesName: 'D1GP',
+          title: 'D1GP RD.3&4 Tsukuba',
+          startsAt: '2026-06-27',
+          endsAt: '2026-06-28',
+          country: 'Japan',
+          city: 'Shimotsuma',
+          sourceUrl: 'https://d1gp.co.jp/category/gp/2026-d1gp/gp26-0304/',
+          isActive: true,
+        },
+        {
+          id: 'event-4',
+          seriesSlug: 'rds-gp',
+          seriesName: 'RDS GP',
+          title: 'RDS GP Stage 3: Nizhny Novgorod Ring',
+          startsAt: '2026-06-13',
+          endsAt: '2026-06-14',
+          country: 'Russia',
+          city: 'Nizhny Novgorod',
+          sourceUrl:
+            'https://rdsgp.com/calendar/#3-2026-06-13-nizhny-novgorod-ring',
           isActive: true,
         },
       ]);
