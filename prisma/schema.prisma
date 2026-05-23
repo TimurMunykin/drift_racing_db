@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DataSourceStatus {
+  HEALTHY
+  STALE
+  BROKEN
+}
+
+enum SyncRunStatus {
+  SUCCESS
+  FAILED
+}
+
+model Series {
+  id          String       @id @default(uuid()) @db.Uuid
+  slug        String       @unique
+  name        String
+  sourceUrl   String
+  events      Event[]
+  dataSources DataSource[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Event {
+  id        String   @id @default(uuid()) @db.Uuid
+  seriesId  String   @db.Uuid
+  series    Series   @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  sourceKey String
+  title     String
+  startsAt  DateTime @db.Date
+  endsAt    DateTime @db.Date
+  country   String
+  city      String
+  sourceUrl String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([seriesId, sourceKey])
+  @@index([startsAt])
+  @@index([seriesId, startsAt])
+  @@index([seriesId, isActive])
+}
+
+model DataSource {
+  id                   String           @id @default(uuid()) @db.Uuid
+  seriesId             String           @db.Uuid
+  series               Series           @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  sourceUrl            String
+  status               DataSourceStatus @default(STALE)
+  lastSuccessfulSyncAt DateTime?
+  lastAttemptAt        DateTime?
+  lastError            String?
+  staleAfterHours      Int              @default(48)
+  syncRuns             SyncRun[]
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  @@unique([seriesId, sourceUrl])
+}
+
+model SyncRun {
+  id                String        @id @default(uuid()) @db.Uuid
+  dataSourceId      String        @db.Uuid
+  dataSource        DataSource    @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+  status            SyncRunStatus
+  startedAt         DateTime
+  finishedAt        DateTime?
+  eventsFound       Int           @default(0)
+  eventsUpserted    Int           @default(0)
+  eventsDeactivated Int           @default(0)
+  errorMessage      String?
+  createdAt         DateTime      @default(now())
+
+  @@index([dataSourceId, startedAt])
+}
