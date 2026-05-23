@@ -1,0 +1,11 @@
+services:
+  api:
+    networks:
+      default:
+      muntim_gateway:
+        aliases:
+          - drift-racing-db-api
+
+networks:
+  muntim_gateway:
+    external: true
